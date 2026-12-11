@@ -266,7 +266,8 @@ const isAcc=pc=>SHARP[pc].length>1;
 const both=pc=>isAcc(pc)?pretty(SHARP[pc])+'/'+pretty(FLAT[pc]):SHARP[pc];
 function pretty(n){return n.replace('#','♯').replace(/^([A-G])b$/,'$1♭')}
 function bigName(n){return n[0]+(n.length>1?'<small>'+(n[1]==='#'?'♯':'♭')+'</small>':'')}
-function spoken(n){return n[0]+(n[1]==='#'?' sustenido':n[1]==='b'?' bemol':'')}
+const SOLF={C:'Dó',D:'Ré',E:'Mi',F:'Fá',G:'Sol',A:'Lá',B:'Si'};
+function spoken(n){return SOLF[n[0]]+(n[1]==='#'?' sustenido':n[1]==='b'?' bemol':'')}
 const fretOf=(s,pc)=>(pc-STR[s].open%12+12)%12;
 const fretTxt=(s,pc)=>{const f=fretOf(s,pc);return f===0?'corda solta (ou casa 12)':'casa '+f};
 const sec=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
