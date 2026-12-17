@@ -152,8 +152,58 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mk{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
 .mk th,.mk td{padding:8px 6px;border-top:1px solid var(--line);text-align:center}
 .mk th{font-weight:600;color:var(--mut);font-size:13px}
+/* CAGED */
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.keys button,.shp button,.fgrid button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surf);font:600 18px/1 "Barlow Condensed",sans-serif;padding:0}
+.keys button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shp{display:flex;gap:6px;margin-bottom:14px}
+.shp button{flex:1 1 0;--c:var(--ink)}
+.shp button[aria-pressed=true]{background:var(--c);color:#1d1411;border-color:var(--c)}
+.cgnav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:12px}
+.cgnav button{height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surf);font-size:16px}
+#cgInfo{text-align:center;line-height:1.3}
+#cgInfo span{font-size:14px;color:var(--mut)}
+.neck{margin:14px 0 18px}
+.neck:empty{display:none}
+.nhead,.nr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.nhead{margin-left:34px;text-align:center;font-size:13px;color:var(--mut);margin-bottom:4px}
+.nwrap{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px}
+.nnum,.nboard{display:grid;grid-auto-rows:42px}
+.nnum div{display:flex;align-items:center;justify-content:flex-end;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.nboard{border-radius:12px;overflow:hidden;background:linear-gradient(90deg,var(--wood2),var(--wood1) 50%,var(--wood2));box-shadow:0 12px 26px -14px rgba(0,0,0,.55)}
+.nr{position:relative;border-bottom:3px solid var(--nickel)}
+.nr:last-child{border-bottom:0}
+.nr.nut{border-bottom:7px solid var(--bone);background:rgba(0,0,0,.18)}
+.nr.in::before,.nr.in2::before,.nr.in2::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffaf0,#d9d3c4 60%,#b9b2a2)}
+.nr.in2::before{left:33.3%}.nr.in2::after{left:66.7%}
+.nc{position:relative;display:flex;align-items:center;justify-content:center}
+.nc::before{content:"";position:absolute;top:0;bottom:-3px;left:50%;width:var(--w);margin-left:calc(var(--w) / -2);background:linear-gradient(90deg,#8d877c,#e2ddd2,#8d877c)}
+.nr.nut .nc::before{top:50%}
+.dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1d1411;font:700 16px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.dot.rt{box-shadow:0 0 0 2px #2c1812,0 0 0 4px #fff6e4}
+.dot.cur{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.cgc .note{font-size:clamp(84px,26vw,124px)}
+.cgc.sm{padding:16px 20px 18px}
+.cgc.sm .note{font-size:clamp(64px,19vw,92px)}
+.cgc.sm .where{font-size:24px}
+.qq{font-size:19px;margin-top:12px}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.sq{min-width:34px;height:34px;border-radius:17px;border:2px solid rgba(239,228,207,.35);display:flex;align-items:center;justify-content:center;font:700 16px/1 "Barlow Condensed",sans-serif}
+.sq.ok{background:#7fe3c9;color:#0d2621;border-color:#7fe3c9}
+.sq.cur{border-color:var(--bone);background:rgba(239,228,207,.18)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#cgAns .shp,#cgAns .keys{margin-top:14px}
+#cgAns .big{margin-top:14px}
+.big:disabled{opacity:.45}
+.ctl.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sl{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;color:#1d1411;font:700 16px/1 "Barlow Condensed",sans-serif}
+.cbar{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cbar .tr{height:12px;border-radius:6px;background:var(--surf2);overflow:hidden}
+.cbar .tr i{display:block;height:100%}
+@media (prefers-reduced-motion:reduce){.dot.cur{animation:none;transform:scale(1.2)}}
 /* tabs */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;min-height:58px}
 .tabs svg{width:24px;height:24px}
 .tabs a[aria-current=page]{color:var(--acc)}
@@ -212,6 +262,51 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div id="done" hidden></div>
 </section>
 
+<section id="v-caged" hidden>
+  <h1>CAGED</h1>
+  <div class="opt"><div class="seg" id="cgMode"><button data-v="mapa">Mapa</button><button data-v="quiz">Quiz</button><button data-v="arp">Arpejo</button></div></div>
+
+  <div id="cgMap">
+    <span class="lbl">Tom (acorde maior)</span>
+    <div class="keys" id="cgKey"></div>
+    <span class="lbl">Formato</span>
+    <div class="shp" id="cgShape"></div>
+    <div class="cgnav"><button id="cgPrev" aria-label="Formato anterior no braço">◀</button><div id="cgInfo"></div><button id="cgNext" aria-label="Próximo formato no braço">▶</button></div>
+    <div class="seg sm" id="cgLbl"><button data-v="f">Mostrar T · 3 · 5</button><button data-v="n">Mostrar notas</button></div>
+    <div class="neck" id="cgBoard"></div>
+    <div class="panel">
+      <h2>Como o CAGED funciona</h2>
+      <p style="margin:0 0 10px">Os cinco acordes abertos (C, A, G, E e D) viram desenhos móveis. Qualquer acorde maior pode ser tocado com cada um deles, e eles se encaixam ao longo do braço sempre nesta ordem: <b>C → A → G → E → D → C…</b> Cada desenho divide notas com o vizinho.</p>
+      <p style="margin:0 0 10px"><b>T</b> é a tônica (a nota que dá nome ao acorde), <b>3</b> é a terça maior e <b>5</b> é a quinta.</p>
+      <table class="mk" id="cgRoots"></table>
+    </div>
+  </div>
+
+  <div id="cgSetup" hidden>
+    <span class="lbl">Formatos para treinar</span>
+    <div class="shp" id="cgSel"></div>
+    <div class="opt"><span class="lbl">Tons</span><div class="seg" data-c="cgNat"><button data-v="0">Todos os 12</button><button data-v="1">Só C D E F G A B</button></div></div>
+    <div id="qOpts"><div class="opt"><span class="lbl">Tipo de pergunta</span><div class="seg" data-c="cgQ"><button data-v="f">Formato → casa</button><button data-v="d">Desenho → nome</button><button data-v="m">Misturar</button></div></div></div>
+    <div id="aOpts">
+      <div class="opt"><span class="lbl">Direção do arpejo</span><div class="seg" data-c="cgDir"><button data-v="u">Subindo</button><button data-v="ud">Subindo e descendo</button></div></div>
+      <div class="box"><div class="tog"><span>Mostrar o desenho enquanto toco</span><button class="sw" data-t="cgShow" aria-label="Mostrar o desenho enquanto toco"></button></div></div>
+    </div>
+    <button class="big" id="cgGo">Começar</button>
+    <p class="err" id="cgErr" hidden></p>
+  </div>
+
+  <div id="cgPlay" hidden>
+    <div class="prog"><span id="cgN"></span><span id="cgOk"></span></div>
+    <div class="card cgc" id="cgCard"></div>
+    <div class="hd" id="cgHeard" hidden><b class="hn">–</b><span class="hf">ouvindo…</span><div class="meter"><i></i></div></div>
+    <div class="neck" id="cgNeck"></div>
+    <div id="cgAns"></div>
+    <div class="ctl two"><button id="cgSkip">Não sei</button><button id="cgStop">Encerrar</button></div>
+  </div>
+
+  <div id="cgDone" hidden></div>
+</section>
+
 <section id="v-stats" hidden>
   <h1>Sua evolução</h1>
   <div id="statsBody"></div>
@@ -248,7 +343,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 </main>
 <nav class="tabs">
-  <a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Treino</a>
+  <a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Notas</a>
+  <a href="#caged" data-v="caged"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h14M5 3v18M9.7 3v18M14.3 3v18M19 3v18M5 9h14M5 15h14"/><circle cx="9.7" cy="6" r="1.6" fill="currentColor"/><circle cx="14.3" cy="12" r="1.6" fill="currentColor"/><circle cx="5" cy="12" r="1.6" fill="currentColor"/></svg>CAGED</a>
   <a href="#stats" data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Evolução</a>
   <a href="#mapa" data-v="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9.5 3v18M14.5 3v18M5 9h14M5 15h14"/></svg>Mapa</a>
 </nav>
@@ -300,10 +396,10 @@ $('sens').addEventListener('input',e=>{S.sens=+e.target.value;save()});
 
 /* ---------- audio + pitch detection (YIN) ---------- */
 let audio=null,last=null,lastT=0;
-function micError(msg){const p=$('micErr');p.textContent=msg;p.hidden=false}
+function micError(msg){for(const id of ['micErr','cgErr']){const p=$(id);p.textContent=msg;p.hidden=false}}
 async function initMic(){
   if(audio)return true;
-  $('micErr').hidden=true;
+  $('micErr').hidden=true;$('cgErr').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micError('Este navegador não deu acesso ao microfone. Abra o app por um endereço https (veja o LEIA-ME) ou use “Eu mesmo confirmo”.');return false}
   let ctx;
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
@@ -319,8 +415,8 @@ async function initMic(){
     return true;
   }catch(e){micError('Não consegui usar o microfone ('+(e.name||'erro')+'). Libere a permissão do microfone para este site e tente de novo.');return false}
 }
-function yin(x){
-  const {d,maxT,minT,sr}=audio,W=2048;
+function yin(x,minT){
+  const {d,maxT,sr}=audio,W=2048;
   let sum=0;d[0]=1;
   for(let t=1;t<=maxT;t++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+t];s+=v*v}sum+=s;d[t]=sum?s*t/sum:1}
   let tau=-1;
@@ -330,7 +426,7 @@ function yin(x){
   const sh=den?(a-c)/(2*den):0;
   return sr/(tau+(Math.abs(sh)<1?sh:0));
 }
-function detect(){
+function detect(maxF){
   const {an,buf}=audio;an.getFloatTimeDomainData(buf);
   let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];
   const rms=Math.sqrt(s/buf.length);
@@ -338,7 +434,7 @@ function detect(){
   const onset=rms>gate*1.5&&rms>audio.env*1.7;
   audio.env=audio.env*.8+rms*.2;
   if(rms<gate)return null;
-  const f=yin(buf);if(!f||f<70||f>440)return null;
+  const f=yin(buf,Math.floor(audio.sr/maxF));if(!f||f<70||f>maxF)return null;
   const midi=69+12*Math.log2(f/440);
   return {f,midi,m:Math.round(midi),cents:Math.round((midi-Math.round(midi))*100),rms,onset};
 }
@@ -449,7 +545,8 @@ function finish(ok,m,ms){
 function tick(now){
   raf=requestAnimationFrame(tick);
   let det=last;
-  if(audio&&now-lastT>=30){lastT=now;det=last=detect();showHeard(det)}
+  if(audio&&now-lastT>=30){lastT=now;det=last=detect(cg&&cg.kind==='arp'?1000:440);showHeard(det)}
+  if(cg&&cg.kind==='arp'&&cg.phase==='ask'&&cg.q&&cg.q.t0)aTick(det,now,now===lastT);
   if(!run||run.paused||run.phase!=='ask'||!run.q.t0)return;
   const el=now-run.q.t0,lim=S.time*1000;
   $('tBar').style.transform='scaleX('+Math.max(0,1-el/lim)+')';
@@ -483,7 +580,11 @@ $('testMic').addEventListener('click',async()=>{if(await initMic())$('tuner').hi
 /* ---------- stats ---------- */
 let metric='acc';
 function statsHTML(){
-  if(!db.a.length)return '<div class="panel empty">Ainda não há treinos. Faça uma rodada e volte aqui para ver sua evolução por corda.</div>';
+  const c=cagedStatsHTML();
+  if(!db.a.length&&!c)return '<div class="panel empty">Ainda não há treinos. Faça uma rodada e volte aqui para ver sua evolução.</div>';
+  return (db.a.length?notesStatsHTML():'')+c;
+}
+function notesStatsHTML(){
   const days={},today=dayKey(Date.now());
   for(const r of db.a){const k=dayKey(r[0]),d=days[k]||(days[k]={n:0,ok:0,s:{}});d.n++;d.ok+=r[3];const o=d.s[r[1]]||(d.s[r[1]]={n:0,ok:0,ms:0});o.n++;if(r[3]){o.ok++;o.ms+=r[4]}}
   const keys=Object.keys(days).sort();
@@ -543,13 +644,14 @@ $('imp').addEventListener('change',async e=>{
   try{const r=JSON.parse(await f.text());if(!r||!Array.isArray(r.a))throw 0;
     const seen=new Set(db.a.map(x=>x.slice(0,3).join()));let n=0;
     for(const x of r.a){if(Array.isArray(x)&&x.length===5&&x.every(v=>typeof v==='number')&&STR[x[1]]&&x[2]>=0&&x[2]<12&&!seen.has(x.slice(0,3).join())){db.a.push(x);n++}}
+    if(Array.isArray(r.c)){const sc=new Set(db.c.map(x=>x.slice(0,4).join()));for(const x of r.c){if(Array.isArray(x)&&x.length===6&&typeof x[1]==='string'&&'fda'.includes(x[1])&&[0,2,3,4,5].every(j=>typeof x[j]==='number')&&x[2]>=0&&x[2]<5&&x[3]>=0&&x[3]<12&&!sc.has(x.slice(0,4).join())){db.c.push(x);n++}}db.c.sort((a,b)=>a[0]-b[0])}
     db.a.sort((a,b)=>a[0]-b[0]);save();$('dataMsg').textContent=n+' registros importados.';renderStats();
   }catch(err){$('dataMsg').textContent='Arquivo inválido.'}
   e.target.value='';
 });
-$('reset').addEventListener('click',()=>{$('dlgTxt').textContent='Apagar todo o histórico de treinos ('+db.a.length+' notas)? Isso não pode ser desfeito.';$('dlg').hidden=false});
+$('reset').addEventListener('click',()=>{$('dlgTxt').textContent='Apagar todo o histórico de treinos ('+(db.a.length+db.c.length)+' registros)? Isso não pode ser desfeito.';$('dlg').hidden=false});
 $('dlgNo').addEventListener('click',()=>$('dlg').hidden=true);
-$('dlgYes').addEventListener('click',()=>{db.a=[];save();$('dlg').hidden=true;$('dataMsg').textContent='Histórico apagado.';renderStats()});
+$('dlgYes').addEventListener('click',()=>{db.a=[];db.c=[];save();$('dlg').hidden=true;$('dataMsg').textContent='Histórico apagado.';renderStats()});
 
 /* ---------- map ---------- */
 let hiPc=null;
@@ -570,10 +672,253 @@ $('mapAcc').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const pc=+b.dataset.pc;hiPc=hiPc===pc?null:pc;renderMap()});
 $('board').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c&&$('board').classList.contains('hide'))c.classList.toggle('rv')});
 
+/* ---------- CAGED ---------- */
+const CG=['C','A','G','E','D'],CGBASE=[0,9,7,4,2];
+const CGCOL=['#e3963f','#5fd0b5','#f07a85','#8fb0f0','#d9c35c'];
+const OPEN6={6:40,5:45,4:50,3:55,2:59,1:64},S6=[6,5,4,3,2,1];
+const SW6={6:'5px',5:'4px',4:'3.5px',3:'2.5px',2:'2px',1:'1.5px'};
+/* desenhos abertos: [corda, casa] com todas as notas do acorde na região */
+const CGPAT=[
+  [[6,0],[6,3],[5,3],[4,2],[3,0],[2,1],[1,0],[1,3]],
+  [[6,0],[5,0],[4,2],[3,2],[2,2],[1,0]],
+  [[6,3],[5,2],[4,0],[3,0],[2,0],[2,3],[1,3]],
+  [[6,0],[5,2],[4,2],[3,1],[2,0],[1,0]],
+  [[6,2],[5,0],[4,0],[3,2],[2,3],[1,2]]
+];
+const KEYN=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'],NATK=[0,2,4,5,7,9,11];
+const FNM={0:'T',4:'3',7:'5'};
+if(!Array.isArray(db.c))db.c=[];
+for(const [k,v] of Object.entries({cgMode:'mapa',cgKey:7,cgFocus:-1,cgLbl:'f',cgShapes:[0,1,2,3,4],cgNat:'0',cgQ:'m',cgDir:'u',cgShow:true}))if(S[k]===undefined)S[k]=v;
+const noteIn=(pc,key)=>(/b/.test(KEYN[key])||key===5?FLAT:SHARP)[pc];
+function shapeAt(i,key,ex){const d=(key-CGBASE[i]+12)%12+ex;return CGPAT[i].map(([s,f])=>{const fr=f+d,m=OPEN6[s]+fr;return {s,f:fr,m,pc:m%12,fn:FNM[((m-key)%12+12)%12]}})}
+function instances(key){
+  const out=[];
+  for(let i=0;i<5;i++)for(const ex of [0,12]){const n=shapeAt(i,key,ex),hi=Math.max(...n.map(x=>x.f));if(hi<=15)out.push({i,notes:n,lo:Math.min(...n.map(x=>x.f)),hi})}
+  return out.sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
+}
+function rootStr(inst){const ss=[...new Set(inst.notes.filter(n=>n.fn==='T').map(n=>n.s))];return ss.map(s=>s+'ª').join(', ').replace(/, ([^,]*)$/,' e $1')+(ss.length>1?' cordas':' corda')}
+function dotsOf(insts,col){
+  const d={};
+  for(const it of insts)for(const n of it.notes){const k=n.s+'-'+n.f,c=col||CGCOL[it.i];if(d[k]){if(!d[k].cols.includes(c))d[k].cols.push(c)}else d[k]={fn:n.fn,pc:n.pc,cols:[c],cls:''}}
+  return d;
+}
+function neckHTML(o){
+  const from=o.from||0,to=o.to==null?15:o.to;let nums='',rows='';
+  for(let f=from;f<=to;f++){
+    nums+='<div>'+f+'</div>';
+    const inl=[3,5,7,9,15].includes(f)?' in':f===12?' in2':'';
+    rows+='<div class="nr'+(f===0?' nut':'')+inl+'">'+S6.map(s=>{
+      const d=o.dots[s+'-'+f];let dot='';
+      if(d){const bg=d.cols.length>1?'linear-gradient(90deg,'+d.cols[0]+' 50%,'+d.cols[1]+' 50%)':d.cols[0];
+        dot='<b class="dot'+(d.fn==='T'?' rt':'')+(d.cls?' '+d.cls:'')+'" style="background:'+bg+'">'+(o.lbl==='n'?pretty(noteIn(d.pc,o.key)):d.fn)+'</b>'}
+      return '<div class="nc" style="--w:'+SW6[s]+'">'+dot+'</div>'}).join('')+'</div>';
+  }
+  return '<div class="nhead">'+S6.map(s=>'<span>'+s+'ª</span>').join('')+'</div><div class="nwrap"><div class="nnum">'+nums+'</div><div class="nboard">'+rows+'</div></div>';
+}
+const around=it=>({from:Math.max(0,it.lo-1),to:Math.min(15,it.hi+1)});
+
+/* mapa */
+function cgPaint(){
+  const m=S.cgMode;
+  $('cgMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===m));
+  $('cgMap').hidden=m!=='mapa';
+  const playing=!!cg;
+  $('cgSetup').hidden=m==='mapa'||playing||!$('cgDone').hidden;
+  if(m==='mapa'){$('cgDone').hidden=true;cgMapRender();return}
+  $('qOpts').hidden=m!=='quiz';$('aOpts').hidden=m!=='arp';
+  $('cgSel').innerHTML=CG.map((c,i)=>'<button data-i="'+i+'" style="--c:'+CGCOL[i]+'" aria-pressed="'+S.cgShapes.includes(i)+'">'+c+'</button>').join('');
+  document.querySelectorAll('#cgSetup .seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[g.dataset.c])===b.dataset.v)));
+  $('cgGo').disabled=!S.cgShapes.length;
+  $('cgGo').textContent=S.cgShapes.length?'Começar':'Escolha um formato';
+}
+function cgMapRender(){
+  const key=S.cgKey,ins=instances(key);
+  if(S.cgFocus>=ins.length)S.cgFocus=-1;
+  const fi=S.cgFocus,foc=fi>=0?ins[fi]:null;
+  $('cgKey').innerHTML=KEYN.map((n,k)=>'<button data-k="'+k+'" aria-pressed="'+(k===key)+'">'+pretty(n)+'</button>').join('');
+  $('cgShape').innerHTML='<button data-i="-1" aria-pressed="'+(!foc)+'">Todos</button>'+CG.map((c,i)=>'<button data-i="'+i+'" style="--c:'+CGCOL[i]+'" aria-pressed="'+(!!foc&&foc.i===i)+'">'+c+'</button>').join('');
+  $('cgLbl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cgLbl));
+  $('cgInfo').innerHTML=foc?'<b>Formato '+CG[foc.i]+' de '+pretty(KEYN[key])+' maior</b><br><span>casas '+foc.lo+' a '+foc.hi+' · tônica na '+rootStr(foc)+'</span>'
+    :'<b>'+pretty(KEYN[key])+' maior, braço todo</b><br><span>'+ins.map(x=>x.i).map(i=>CG[i]).join(' → ')+'</span>';
+  $('cgBoard').innerHTML=neckHTML({dots:dotsOf(foc?[foc]:ins),lbl:S.cgLbl,key});
+  $('cgRoots').innerHTML='<thead><tr><th>Formato</th><th>Tônica na</th><th>Em '+pretty(KEYN[key])+'</th></tr></thead><tbody>'+CG.map((c,i)=>{const it=ins.find(x=>x.i===i);
+    return '<tr><td><b class="sl" style="background:'+CGCOL[i]+'">'+c+'</b></td><td>'+rootStr(it)+'</td><td>casas '+it.lo+'–'+it.hi+'</td></tr>'}).join('')+'</tbody>';
+}
+$('cgMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(cg)cgEnd(true);$('cgDone').hidden=true;S.cgMode=b.dataset.v;save();cgPaint()});
+$('cgKey').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const old=instances(S.cgKey)[S.cgFocus];S.cgKey=+b.dataset.k;
+  if(old){S.cgFocus=instances(S.cgKey).findIndex(x=>x.i===old.i)}save();cgMapRender()});
+$('cgShape').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  S.cgFocus=i<0?-1:instances(S.cgKey).findIndex(x=>x.i===i);save();cgMapRender()});
+$('cgPrev').addEventListener('click',()=>{const n=instances(S.cgKey).length;S.cgFocus=S.cgFocus<=0?n-1:S.cgFocus-1;save();cgMapRender()});
+$('cgNext').addEventListener('click',()=>{const n=instances(S.cgKey).length;S.cgFocus=S.cgFocus>=n-1?0:S.cgFocus+1;save();cgMapRender()});
+$('cgLbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cgLbl=b.dataset.v;save();cgMapRender()});
+$('cgSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  S.cgShapes=S.cgShapes.includes(i)?S.cgShapes.filter(x=>x!==i):[...S.cgShapes,i].sort();save();cgPaint()});
+document.querySelectorAll('#cgSetup .seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.c]=b.dataset.v;save();cgPaint()}));
+
+/* treino: quiz e arpejo */
+let cg=null;
+function cgPick(mode,prev){
+  const keys=S.cgNat==='1'?NATK:[...Array(12).keys()],shapes=S.cgShapes.length?S.cgShapes:[0,1,2,3,4];
+  const since=Date.now()-14*864e5,st={};
+  for(const r of db.c){if(r[0]<since||r[1]!==mode)continue;const k=r[2]+'-'+r[3],o=st[k]||(st[k]={n:0,ok:0});o.n++;o.ok+=r[4]}
+  const c=[];
+  for(const i of shapes)for(const k of keys){if(prev&&prev.i===i&&prev.key===k)continue;const o=st[i+'-'+k];c.push([i,k,!o?2:1+3*(1-o.ok/o.n)])}
+  let r=Math.random()*c.reduce((a,x)=>a+x[2],0),p=c[c.length-1];
+  for(const x of c){r-=x[2];if(r<=0){p=x;break}}
+  return {i:p[0],key:p[1]};
+}
+async function cgStart(){
+  const kind=S.cgMode;if(!S.cgShapes.length)return;
+  if(kind==='arp'){if(S.voice)speak(' ',()=>{});if(!(await initMic()))return}
+  cg={kind,n:0,ok:0,q:null,phase:'',res:[]};
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}
+  $('cgSetup').hidden=true;$('cgDone').hidden=true;$('cgPlay').hidden=false;
+  $('cgHeard').hidden=kind!=='arp';
+  kind==='quiz'?qAsk():aAsk();
+}
+function cgProg(){$('cgN').textContent=(cg.n+1)+(cg.kind==='quiz'?'ª pergunta':'º arpejo');$('cgOk').textContent=cg.ok+' de '+cg.n+' certos'}
+function qAsk(){
+  const type=S.cgQ==='m'?(Math.random()<.5?'f':'d'):S.cgQ,p=cgPick(type,cg.q);
+  const all=instances(p.key).filter(x=>x.i===p.i);
+  const q={type,i:p.i,key:p.key,all,inst:all[Math.floor(Math.random()*all.length)],t0:performance.now(),sel:{}};
+  cg.q=q;cg.phase='ask';cgProg();
+  $('cgCard').className='card cgc';
+  if(type==='f'){
+    $('cgCard').innerHTML='<div class="ask">Formato '+CG[q.i]+' de</div><div class="note">'+bigName(KEYN[q.key])+'</div><div class="where">maior</div><div class="qq">Em que casa começa o desenho?</div><div class="fb" id="cgFb"></div>';
+    $('cgAns').innerHTML='<div class="fgrid">'+[...Array(16).keys()].map(f=>'<button data-fret="'+f+'">'+f+'</button>').join('')+'</div>';
+    $('cgNeck').innerHTML='';
+  }else{
+    $('cgCard').className='card cgc sm';
+    $('cgCard').innerHTML='<div class="ask">Que acorde é este?</div><div class="qq">Escolha o formato e o tom</div><div class="fb" id="cgFb"></div>';
+    $('cgNeck').innerHTML=neckHTML(Object.assign(around(q.inst),{dots:dotsOf([q.inst],'var(--bone)'),lbl:'f',key:q.key}));
+    $('cgAns').innerHTML='<div class="shp">'+CG.map((c,i)=>'<button data-shape="'+i+'" style="--c:'+CGCOL[i]+'">'+c+'</button>').join('')+'</div><div class="keys">'+KEYN.map((n,k)=>'<button data-key="'+k+'">'+pretty(n)+'</button>').join('')+'</div><button class="big" data-conf disabled>Confirmar</button>';
+  }
+}
+function qAnswer(ok,given){
+  const q=cg.q,ms=performance.now()-q.t0;
+  cg.phase='fb';cg.n++;if(ok)cg.ok++;
+  db.c.push([Date.now(),q.type,q.i,q.key,ok?1:0,Math.round(ms)]);save();
+  cg.res.push({i:q.i,key:q.key,ok});
+  $('cgCard').className='card cgc '+(q.type==='d'?'sm ':'')+(ok?'ok':'bad');
+  const fb=$('cgFb');fb.className='fb '+(ok?'ok':'bad');
+  const name='formato '+CG[q.i]+' de '+pretty(KEYN[q.key])+' maior';
+  let it=q.inst;
+  if(q.type==='f'){
+    if(given!=null)it=q.all.find(x=>x.lo===given)||q.all[0];
+    fb.textContent=ok?'Certo! Casas '+it.lo+' a '+it.hi+' · '+sec(ms):(given!=null?'Você marcou a casa '+given+'. ':'')+'O '+name+' começa na casa '+q.all.map(x=>x.lo).join(' ou ')+'.';
+  }else fb.textContent=ok?'Certo! '+name[0].toUpperCase()+name.slice(1)+' · '+sec(ms):'Era o '+name+'.';
+  $('cgNeck').innerHTML=neckHTML(Object.assign(around(it),{dots:dotsOf([it]),lbl:S.cgLbl,key:q.key}));
+  $('cgAns').innerHTML='<button class="big" data-next>Próxima</button>';
+  try{navigator.vibrate&&navigator.vibrate(ok?30:[60,60,60])}catch(e){}
+  cgProg();$('cgN').textContent=cg.n+(cg.kind==='quiz'?'ª pergunta':'º arpejo');
+  const c=cg;if(ok)setTimeout(()=>{if(cg===c&&c.q===q)qAsk()},1500);
+}
+$('cgAns').addEventListener('click',e=>{
+  if(!cg)return;const b=e.target.closest('button');if(!b)return;const q=cg.q;
+  if(b.hasAttribute('data-next')){cg.kind==='quiz'?qAsk():aAsk();return}
+  if(cg.phase!=='ask')return;
+  if(b.dataset.fret!=null)qAnswer(q.all.some(x=>x.lo===+b.dataset.fret),+b.dataset.fret);
+  else if(b.dataset.shape!=null||b.dataset.key!=null){
+    if(b.dataset.shape!=null)q.sel.i=+b.dataset.shape;else q.sel.key=+b.dataset.key;
+    $('cgAns').querySelectorAll('[data-shape]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.shape===q.sel.i));
+    $('cgAns').querySelectorAll('[data-key]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.key===q.sel.key));
+    $('cgAns').querySelector('[data-conf]').disabled=q.sel.i==null||q.sel.key==null;
+  }else if(b.hasAttribute('data-conf'))qAnswer(q.sel.i===q.i&&q.sel.key===q.key,null);
+});
+function aAsk(){
+  const p=cgPick('a',cg.q),inst=instances(p.key).find(x=>x.i===p.i);
+  let seq=[...inst.notes].sort((a,b)=>a.m-b.m).filter((n,j,a)=>!j||n.m!==a[j-1].m);
+  if(S.cgDir==='ud')seq=seq.concat(seq.slice(0,-1).reverse());
+  const q={type:'a',i:p.i,key:p.key,inst,seq,idx:0,wrong:0,t0:0,streak:null,limit:8000+seq.length*1500,tones:new Set(inst.notes.map(n=>n.pc))};
+  cg.q=q;cg.phase='ask';cgProg();
+  $('cgCard').className='card cgc sm';
+  $('cgCard').innerHTML='<div class="ask">Arpejo · formato '+CG[q.i]+'</div><div class="note">'+bigName(KEYN[q.key])+'</div><div class="where">maior</div><div class="seq" id="cgSeq"></div><div class="fb" id="cgFb"></div><div class="timer"><i id="cgBar"></i></div>';
+  $('cgAns').innerHTML='';
+  aPaint();
+  speak('Arpejo de '+spoken(KEYN[q.key])+' maior, formato '+SOLF[CG[q.i]],()=>{if(cg&&cg.q===q&&cg.phase==='ask')q.t0=performance.now()});
+}
+function aPaint(){
+  const q=cg.q,ask=cg.phase==='ask';
+  $('cgSeq').innerHTML=q.seq.map((n,j)=>'<span class="sq'+(j<q.idx?' ok':j===q.idx&&ask?' cur':'')+'">'+n.fn+'</span>').join('');
+  if(!S.cgShow&&ask){$('cgNeck').innerHTML='';return}
+  const d=dotsOf([q.inst]),cur=q.seq[q.idx];
+  if(ask&&cur)d[cur.s+'-'+cur.f].cls='cur';
+  $('cgNeck').innerHTML=neckHTML(Object.assign(around(q.inst),{dots:d,lbl:S.cgLbl,key:q.key}));
+}
+function aTick(det,now,fresh){
+  const q=cg.q,el=now-q.t0;
+  $('cgBar').style.transform='scaleX('+Math.max(0,1-el/q.limit)+')';
+  if(fresh){
+    const m=det?det.m:null;
+    if(m===null)q.streak=null;
+    else{
+      if(q.streak&&q.streak.m===m)q.streak.n++;else q.streak={m,n:1,used:false};
+      const st=q.streak,pc=((m%12)+12)%12,exp=q.seq[q.idx];
+      if(!st.used&&pc===exp.pc&&st.n>=3){st.used=true;q.idx++;$('cgFb').textContent='';if(q.idx>=q.seq.length){aDone(true,now);return}aPaint()}
+      else if(!st.used&&!q.tones.has(pc)&&st.n>=8){st.used=true;q.wrong++;$('cgFb').className='fb bad';$('cgFb').textContent='Nota fora do acorde: '+both(pc)}
+    }
+  }
+  if(el>=q.limit)aDone(false,now);
+}
+function aDone(done,now){
+  const q=cg.q,ok=done&&q.wrong===0,ms=now-q.t0;
+  cg.phase='fb';cg.n++;if(ok)cg.ok++;
+  db.c.push([Date.now(),'a',q.i,q.key,ok?1:0,Math.round(ms)]);save();
+  cg.res.push({i:q.i,key:q.key,ok});
+  $('cgCard').className='card cgc sm '+(ok?'ok':'bad');
+  const fb=$('cgFb');fb.className='fb '+(ok?'ok':'bad');
+  fb.textContent=done?(ok?'Perfeito! '+sec(ms):'Completo em '+sec(ms)+', com '+q.wrong+(q.wrong===1?' nota fora do acorde':' notas fora do acorde')):'Não deu desta vez. Confira o desenho abaixo.';
+  aPaint();
+  try{navigator.vibrate&&navigator.vibrate(ok?30:[60,60,60])}catch(e){}
+  $('cgOk').textContent=cg.ok+' de '+cg.n+' certos';
+  const c=cg;setTimeout(()=>{if(cg===c&&c.q===q)aAsk()},ok?1600:4000);
+}
+function cgEnd(silent){
+  const c=cg;cg=null;
+  try{speechSynthesis.cancel()}catch(e){}
+  try{wake&&wake.release()}catch(e){}wake=null;
+  $('cgPlay').hidden=true;
+  if(silent||!c||!c.n){$('cgDone').hidden=true;cgPaint();return}
+  const pct=Math.round(c.ok/c.n*100),seen=new Set(),miss=c.res.filter(x=>!x.ok&&!seen.has(x.i+'-'+x.key)&&seen.add(x.i+'-'+x.key));
+  $('cgDone').innerHTML='<h1>'+(pct>=90?'Mandou bem!':pct>=60?'Boa, continue assim':'Bora de novo')+'</h1><div class="sum"><div class="pct">'+pct+'%</div><div>'+c.ok+' de '+c.n+(c.kind==='quiz'?' perguntas certas':' arpejos perfeitos')+'</div>'
+    +(miss.length?'<ul>'+miss.map(x=>'<li><span>Formato '+CG[x.i]+' de '+pretty(KEYN[x.key])+'</span><span>casa '+instances(x.key).find(y=>y.i===x.i).lo+'</span></li>').join('')+'</ul>':'')
+    +'</div><button class="big" id="cgAgain">Treinar de novo</button><button class="ghost" id="cgBack">Mudar as opções</button>';
+  $('cgDone').hidden=false;
+  $('cgAgain').onclick=cgStart;
+  $('cgBack').onclick=()=>{$('cgDone').hidden=true;cgPaint()};
+}
+$('cgGo').addEventListener('click',cgStart);
+$('cgSkip').addEventListener('click',()=>{if(!cg||cg.phase!=='ask')return;if(cg.kind==='quiz')qAnswer(false,null);else if(cg.q.t0)aDone(false,performance.now())});
+$('cgStop').addEventListener('click',()=>{if(cg)cgEnd(false)});
+
+/* estatísticas CAGED */
+function cagedStatsHTML(){
+  if(!db.c.length)return '';
+  const since=Date.now()-30*864e5,by={},cell={},md={f:{n:0,ok:0},d:{n:0,ok:0},a:{n:0,ok:0}};
+  for(const r of db.c){if(r[0]<since)continue;
+    const o=by[r[2]]||(by[r[2]]={n:0,ok:0,ms:0});o.n++;if(r[4]){o.ok++;o.ms+=r[5]}
+    const c=cell[r[2]+'-'+r[3]]||(cell[r[2]+'-'+r[3]]={n:0,ok:0});c.n++;c.ok+=r[4];
+    if(md[r[1]]){md[r[1]].n++;md[r[1]].ok+=r[4]}}
+  const lab={f:'Formato → casa',d:'Desenho → nome',a:'Arpejo'};
+  let h='<div class="panel"><h2>CAGED, últimos 30 dias</h2><p class="hint" style="margin:0 0 10px">'+(Object.keys(md).filter(k=>md[k].n).map(k=>lab[k]+': '+Math.round(md[k].ok/md[k].n*100)+'%').join(' · ')||'Sem treinos nos últimos 30 dias.')+'</p>';
+  h+=CG.map((c,i)=>{const o=by[i];const p=o?Math.round(o.ok/o.n*100):0;
+    return '<div class="cbar"><b class="sl" style="background:'+CGCOL[i]+'">'+c+'</b><div class="tr"><i style="width:'+p+'%;background:'+CGCOL[i]+'"></i></div><span>'+(o?p+'% · '+o.n+'x'+(o.ok?' · '+sec(o.ms/o.ok):''):'–')+'</span></div>'}).join('');
+  h+='<table class="heat" style="margin-top:12px"><thead><tr><th>Tom</th>'+CG.map((c,i)=>'<th><b class="sl" style="background:'+CGCOL[i]+'">'+c+'</b></th>').join('')+'</tr></thead><tbody>'
+    +KEYN.map((n,k)=>'<tr><td class="nm">'+pretty(n)+'</td>'+CG.map((_,i)=>{const o=cell[i+'-'+k];if(!o)return '<td class="no">–</td>';const p=Math.round(o.ok/o.n*100);
+      return '<td style="background:color-mix(in srgb,color-mix(in srgb,var(--acc) '+p+'%,var(--bad)) 45%,var(--surf))">'+p+'%</td>'}).join('')+'</tr>').join('')
+    +'</tbody></table><p class="hint">As combinações mais vermelhas aparecem com mais frequência no quiz e no arpejo.</p></div>';
+  return h;
+}
+
 /* ---------- tabs ---------- */
 function route(){
-  const v=['treino','stats','mapa'].includes(location.hash.slice(1))?location.hash.slice(1):'treino';
-  ['treino','stats','mapa'].forEach(k=>$('v-'+k).hidden=k!==v);
+  const V=['treino','caged','stats','mapa'],v=V.includes(location.hash.slice(1))?location.hash.slice(1):'treino';
+  V.forEach(k=>$('v-'+k).hidden=k!==v);
+  if(v!=='treino'&&run&&!run.paused){run.paused=true;$('pause').textContent='Continuar';try{speechSynthesis.cancel()}catch(e){}}
+  if(v!=='caged'&&cg)cgEnd(true);
+  if(v==='caged')cgPaint();
   document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(v==='stats')renderStats();
   if(v==='mapa')renderMap();
