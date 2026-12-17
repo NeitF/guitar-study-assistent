@@ -181,6 +181,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nr.nut .nc::before{top:50%}
 .dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1d1411;font:700 16px/1 "Barlow Condensed",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .dot.rt{box-shadow:0 0 0 2px #2c1812,0 0 0 4px #fff6e4}
+.dot{z-index:2}
+.dot.onbar:not(.rt){box-shadow:none}
+.dot.op{background:var(--wood2)!important;border:2px solid #efe4cf;color:#efe4cf}
+.bar{position:absolute;top:50%;height:30px;margin-top:-15px;border-radius:15px;z-index:1;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.nhead span{display:flex;flex-direction:column;align-items:center}
+.mx{color:var(--bad);font-size:18px;line-height:1}
 .dot.cur{animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.25)}}
 .cgc .note{font-size:clamp(84px,26vw,124px)}
@@ -272,7 +278,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <span class="lbl">Formato</span>
     <div class="shp" id="cgShape"></div>
     <div class="cgnav"><button id="cgPrev" aria-label="Formato anterior no braço">◀</button><div id="cgInfo"></div><button id="cgNext" aria-label="Próximo formato no braço">▶</button></div>
-    <div class="seg sm" id="cgLbl"><button data-v="f">Mostrar T · 3 · 5</button><button data-v="n">Mostrar notas</button></div>
+    <div class="seg sm" id="cgLbl"><button data-v="f">T · 3 · 5</button><button data-v="n">Notas</button><button data-v="d">Dedos</button></div>
+    <p class="hint" id="cgLeg" hidden>1 indicador · 2 médio · 3 anelar · 4 mínimo · 0 corda solta · × não tocar. A barra é a pestana.</p>
     <div class="neck" id="cgBoard"></div>
     <div class="panel">
       <h2>Como o CAGED funciona</h2>
@@ -693,7 +700,7 @@ const noteIn=(pc,key)=>(/b/.test(KEYN[key])||key===5?FLAT:SHARP)[pc];
 function shapeAt(i,key,ex){const d=(key-CGBASE[i]+12)%12+ex;return CGPAT[i].map(([s,f])=>{const fr=f+d,m=OPEN6[s]+fr;return {s,f:fr,m,pc:m%12,fn:FNM[((m-key)%12+12)%12]}})}
 function instances(key){
   const out=[];
-  for(let i=0;i<5;i++)for(const ex of [0,12]){const n=shapeAt(i,key,ex),hi=Math.max(...n.map(x=>x.f));if(hi<=15)out.push({i,notes:n,lo:Math.min(...n.map(x=>x.f)),hi})}
+  for(let i=0;i<5;i++)for(const ex of [0,12]){const n=shapeAt(i,key,ex),hi=Math.max(...n.map(x=>x.f));if(hi<=15)out.push({i,d:(key-CGBASE[i]+12)%12+ex,notes:n,lo:Math.min(...n.map(x=>x.f)),hi})}
   return out.sort((a,b)=>a.lo-b.lo||a.hi-b.hi);
 }
 function rootStr(inst){const ss=[...new Set(inst.notes.filter(n=>n.fn==='T').map(n=>n.s))];return ss.map(s=>s+'ª').join(', ').replace(/, ([^,]*)$/,' e $1')+(ss.length>1?' cordas':' corda')}
@@ -701,6 +708,20 @@ function dotsOf(insts,col){
   const d={};
   for(const it of insts)for(const n of it.notes){const k=n.s+'-'+n.f,c=col||CGCOL[it.i];if(d[k]){if(!d[k].cols.includes(c))d[k].cols.push(c)}else d[k]={fn:n.fn,pc:n.pc,cols:[c],cls:''}}
   return d;
+}
+/* digitação: [corda, casa no desenho aberto, dedo na posição aberta, dedo com pestana]; 0 = corda solta */
+const GRIP=[
+  {mute:[6],n:[[5,3,3,4],[4,2,2,3],[3,0,0,1],[2,1,1,2],[1,0,0,1]],barre:[3,1]},
+  {mute:[6],n:[[5,0,0,1],[4,2,1,2],[3,2,2,3],[2,2,3,4],[1,0,0,1]],barre:[5,1]},
+  {mute:[],n:[[6,3,2,3],[5,2,1,2],[4,0,0,1],[3,0,0,1],[2,0,0,1],[1,3,3,4]],barre:[4,2]},
+  {mute:[],n:[[6,0,0,1],[5,2,2,3],[4,2,3,4],[3,1,1,2],[2,0,0,1],[1,0,0,1]],barre:[6,1]},
+  {mute:[6,5],n:[[4,0,0,1],[3,2,1,2],[2,3,3,4],[1,2,2,3]],barre:null}
+];
+function grip(inst){
+  const g=GRIP[inst.i],open=inst.d===0,c=CGCOL[inst.i],dots={};
+  for(const [s,f,fo,fm] of g.n){const fr=f+inst.d,n=inst.notes.find(x=>x.s===s&&x.f===fr),fg=open?fo:fm;
+    dots[s+'-'+fr]={fn:n.fn,pc:n.pc,cols:[c],cls:fg===0?'op':!open&&g.barre&&fr===inst.d?'onbar':'',t:String(fg)}}
+  return {dots,mute:g.mute,barre:!open&&g.barre?{f:inst.d,from:g.barre[0],to:g.barre[1],col:c}:null,open};
 }
 function neckHTML(o){
   const from=o.from||0,to=o.to==null?15:o.to;let nums='',rows='';
@@ -710,10 +731,11 @@ function neckHTML(o){
     rows+='<div class="nr'+(f===0?' nut':'')+inl+'">'+S6.map(s=>{
       const d=o.dots[s+'-'+f];let dot='';
       if(d){const bg=d.cols.length>1?'linear-gradient(90deg,'+d.cols[0]+' 50%,'+d.cols[1]+' 50%)':d.cols[0];
-        dot='<b class="dot'+(d.fn==='T'?' rt':'')+(d.cls?' '+d.cls:'')+'" style="background:'+bg+'">'+(o.lbl==='n'?pretty(noteIn(d.pc,o.key)):d.fn)+'</b>'}
-      return '<div class="nc" style="--w:'+SW6[s]+'">'+dot+'</div>'}).join('')+'</div>';
+        dot='<b class="dot'+(d.fn==='T'?' rt':'')+(d.cls?' '+d.cls:'')+'" style="background:'+bg+'">'+(d.t!=null?d.t:o.lbl==='n'?pretty(noteIn(d.pc,o.key)):d.fn)+'</b>'}
+      return '<div class="nc" style="--w:'+SW6[s]+'">'+dot+'</div>'}).join('')
+      +(o.barre&&o.barre.f===f?'<i class="bar" style="left:calc('+((6-o.barre.from+.5)/6*100).toFixed(2)+'% - 15px);right:calc('+((o.barre.to-.5)/6*100).toFixed(2)+'% - 15px);background:'+o.barre.col+'"></i>':'')+'</div>';
   }
-  return '<div class="nhead">'+S6.map(s=>'<span>'+s+'ª</span>').join('')+'</div><div class="nwrap"><div class="nnum">'+nums+'</div><div class="nboard">'+rows+'</div></div>';
+  return '<div class="nhead">'+S6.map(s=>'<span>'+s+'ª'+(o.mute&&o.mute.includes(s)?'<b class="mx" aria-label="não tocar">×</b>':'')+'</span>').join('')+'</div><div class="nwrap"><div class="nnum">'+nums+'</div><div class="nboard">'+rows+'</div></div>';
 }
 const around=it=>({from:Math.max(0,it.lo-1),to:Math.min(15,it.hi+1)});
 
@@ -738,9 +760,12 @@ function cgMapRender(){
   $('cgKey').innerHTML=KEYN.map((n,k)=>'<button data-k="'+k+'" aria-pressed="'+(k===key)+'">'+pretty(n)+'</button>').join('');
   $('cgShape').innerHTML='<button data-i="-1" aria-pressed="'+(!foc)+'">Todos</button>'+CG.map((c,i)=>'<button data-i="'+i+'" style="--c:'+CGCOL[i]+'" aria-pressed="'+(!!foc&&foc.i===i)+'">'+c+'</button>').join('');
   $('cgLbl').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.cgLbl));
-  $('cgInfo').innerHTML=foc?'<b>Formato '+CG[foc.i]+' de '+pretty(KEYN[key])+' maior</b><br><span>casas '+foc.lo+' a '+foc.hi+' · tônica na '+rootStr(foc)+'</span>'
+  const gp=foc&&S.cgLbl==='d'?grip(foc):null;
+  $('cgInfo').innerHTML=foc?'<b>Formato '+CG[foc.i]+' de '+pretty(KEYN[key])+' maior</b><br><span>casas '+foc.lo+' a '+foc.hi+' · '
+      +(gp?(gp.open?'posição aberta':gp.barre?'pestana na casa '+gp.barre.f+(gp.barre.from===6&&gp.barre.to===1?' (todas as cordas)':' (cordas '+gp.barre.from+' a '+gp.barre.to+')'):'sem pestana'):'tônica na '+rootStr(foc))+'</span>'
     :'<b>'+pretty(KEYN[key])+' maior, braço todo</b><br><span>'+ins.map(x=>x.i).map(i=>CG[i]).join(' → ')+'</span>';
-  $('cgBoard').innerHTML=neckHTML({dots:dotsOf(foc?[foc]:ins),lbl:S.cgLbl,key});
+  $('cgLeg').hidden=S.cgLbl!=='d';
+  $('cgBoard').innerHTML=gp?neckHTML(Object.assign(around(foc),{dots:gp.dots,barre:gp.barre,mute:gp.mute,key})):neckHTML({dots:dotsOf(foc?[foc]:ins),lbl:S.cgLbl,key});
   $('cgRoots').innerHTML='<thead><tr><th>Formato</th><th>Tônica na</th><th>Em '+pretty(KEYN[key])+'</th></tr></thead><tbody>'+CG.map((c,i)=>{const it=ins.find(x=>x.i===i);
     return '<tr><td><b class="sl" style="background:'+CGCOL[i]+'">'+c+'</b></td><td>'+rootStr(it)+'</td><td>casas '+it.lo+'–'+it.hi+'</td></tr>'}).join('')+'</tbody>';
 }
@@ -749,10 +774,10 @@ $('cgKey').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   const old=instances(S.cgKey)[S.cgFocus];S.cgKey=+b.dataset.k;
   if(old){S.cgFocus=instances(S.cgKey).findIndex(x=>x.i===old.i)}save();cgMapRender()});
 $('cgShape').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
-  S.cgFocus=i<0?-1:instances(S.cgKey).findIndex(x=>x.i===i);save();cgMapRender()});
+  S.cgFocus=i<0?-1:instances(S.cgKey).findIndex(x=>x.i===i);if(i<0&&S.cgLbl==='d')S.cgLbl='f';save();cgMapRender()});
 $('cgPrev').addEventListener('click',()=>{const n=instances(S.cgKey).length;S.cgFocus=S.cgFocus<=0?n-1:S.cgFocus-1;save();cgMapRender()});
 $('cgNext').addEventListener('click',()=>{const n=instances(S.cgKey).length;S.cgFocus=S.cgFocus>=n-1?0:S.cgFocus+1;save();cgMapRender()});
-$('cgLbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cgLbl=b.dataset.v;save();cgMapRender()});
+$('cgLbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cgLbl=b.dataset.v;if(S.cgLbl==='d'&&S.cgFocus<0)S.cgFocus=0;save();cgMapRender()});
 $('cgSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
   S.cgShapes=S.cgShapes.includes(i)?S.cgShapes.filter(x=>x!==i):[...S.cgShapes,i].sort();save();cgPaint()});
 document.querySelectorAll('#cgSetup .seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.c]=b.dataset.v;save();cgPaint()}));
@@ -809,7 +834,7 @@ function qAnswer(ok,given){
     if(given!=null)it=q.all.find(x=>x.lo===given)||q.all[0];
     fb.textContent=ok?'Certo! Casas '+it.lo+' a '+it.hi+' · '+sec(ms):(given!=null?'Você marcou a casa '+given+'. ':'')+'O '+name+' começa na casa '+q.all.map(x=>x.lo).join(' ou ')+'.';
   }else fb.textContent=ok?'Certo! '+name[0].toUpperCase()+name.slice(1)+' · '+sec(ms):'Era o '+name+'.';
-  $('cgNeck').innerHTML=neckHTML(Object.assign(around(it),{dots:dotsOf([it]),lbl:S.cgLbl,key:q.key}));
+  $('cgNeck').innerHTML=neckHTML(Object.assign(around(it),{dots:dotsOf([it]),lbl:S.cgLbl==='n'?'n':'f',key:q.key}));
   $('cgAns').innerHTML='<button class="big" data-next>Próxima</button>';
   try{navigator.vibrate&&navigator.vibrate(ok?30:[60,60,60])}catch(e){}
   cgProg();$('cgN').textContent=cg.n+(cg.kind==='quiz'?'ª pergunta':'º arpejo');
@@ -845,7 +870,7 @@ function aPaint(){
   if(!S.cgShow&&ask){$('cgNeck').innerHTML='';return}
   const d=dotsOf([q.inst]),cur=q.seq[q.idx];
   if(ask&&cur)d[cur.s+'-'+cur.f].cls='cur';
-  $('cgNeck').innerHTML=neckHTML(Object.assign(around(q.inst),{dots:d,lbl:S.cgLbl,key:q.key}));
+  $('cgNeck').innerHTML=neckHTML(Object.assign(around(q.inst),{dots:d,lbl:S.cgLbl==='n'?'n':'f',key:q.key}));
 }
 function aTick(det,now,fresh){
   const q=cg.q,el=now-q.t0;
